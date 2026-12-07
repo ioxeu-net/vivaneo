@@ -1,31 +1,20 @@
-# VivaNeo
+# VivaNeo — versão 0.3
 
-Plataforma enxuta de atendimento e operação de recebimentos para comércio e prestadores de serviços.
+Aplicação web/PWA para atendimento, cadastro, recebimentos e frente de caixa de estabelecimentos de comércio e prestadores de serviços. A configuração não inclui operação de alimentação/preparo de alimentos.
 
-## Escopo
-- Atendimento com IA e controle humano.
-- Cadastro de clientes, produtos e serviços.
-- Frente de caixa, vendas, recebimentos, fiados e contas a receber.
-- Taxas configuráveis de cartão e comprovantes.
-- Integrações financeiras próprias de cada estabelecimento.
-- Marketing e relacionamento com consentimento e aprovação do proprietário.
-
-Não inclui operação de alimentação/preparo de alimentos nem módulos genéricos de ERP.
-
-## Stack
-- PWA em HTML, CSS e JavaScript.
-- Cloudflare Workers + Pages Assets.
-- Cloudflare D1.
-- Segredos de integrações fora do banco de dados.
+## Estado desta versão
+- Base de interface e API em Cloudflare Workers + Pages Assets.
+- Banco D1 com estrutura operacional e migrações 0001–0003.
+- Cadastro/login com senha derivada via PBKDF2, sessão protegida por cookie HttpOnly e token CSRF.
+- Isolamento operacional por `account_id` nas rotas já existentes.
+- Conta Mercado Pago do VivaNeo não foi integrada; os recebimentos dos estabelecimentos serão conectados individualmente, por provedor oficial.
 
 ## Desenvolvimento
-1. Configure `database_id` em `wrangler.toml`.
-2. Crie o D1 e aplique as migrações em ordem:
-   - `npx wrangler d1 migrations apply vivaneo-db --local`
-   - `npx wrangler d1 migrations apply vivaneo-db --remote`
-3. `npm install`
-4. `npm run dev`
+1. Instale Node.js LTS.
+2. Execute `npm install`.
+3. Configure `database_id` real do D1 no `wrangler.toml` para uso remoto; não substitua por valor inventado.
+4. Para ambiente local, execute `npm run db:local` e depois `npm run dev`.
+5. Abra o endereço local mostrado pelo Wrangler e crie uma conta de teste.
 
-Atenção: o worker ainda conserva rotas antigas que exigem substituição por autenticação real antes de exposição pública. A migração 0002 cria o núcleo de dados VivaNeo, mas não torna a aplicação pronta para produção.
-
-Consulte `docs/ARQUITETURA_VIVANEO.md` para regras financeiras, segurança e etapas.
+## Segurança
+Leia `docs/AUTENTICACAO_E_SEGURANCA.md` antes de publicar. Ainda faltam confirmação de e-mail, recuperação de senha, MFA, usuários adicionais, testes de penetração, backup e configuração de produção. Não usar dados reais nem habilitar integrações financeiras antes dessas etapas.
