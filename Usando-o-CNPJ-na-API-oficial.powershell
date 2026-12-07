@@ -1,0 +1,4 @@
+git add docs migrations public worker
+git status
+git commit -m "Adiciona docs, migrations, public e worker - Vivaneo base 0.3"
+git push origin main

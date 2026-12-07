@@ -1,1 +1,13 @@
-
+const CACHE="vivaneo-v03";
+const CORE=["/","/index.html","/styles.css","/app.js","/manifest.webmanifest"];
+self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE))));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener("fetch",event=>{
+  const url=new URL(event.request.url);
+  if(url.pathname.startsWith("/api/") || event.request.method!=="GET") return;
+  // Navegação e arquivos de aplicação usam rede primeiro para evitar código antigo após atualização.
+  event.respondWith(fetch(event.request).then(response=>{
+    if(response.ok && url.origin===self.location.origin){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
+    return response;
+  }).catch(()=>caches.match(event.request).then(cached=>cached||caches.match("/index.html"))));
+});

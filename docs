@@ -1,21 +1,24 @@
-
 # Plano de implementação e pendências para produção
 
-## Já incluído nesta primeira base
+## Incluído na versão 0.3
 - Interface PWA em tema escuro e responsiva.
 - Navegação: visão geral, agenda, serviços, clientes, recepcionista e configurações.
 - Worker API inicial.
 - Schema D1 com contas, serviços, clientes, agendamentos, conversas, mensagens, integrações e auditoria.
 - Endpoint de criação de agendamento com verificação inicial de conflito.
-- Período de teste modelado na tabela de contas.
+- Período de teste de 7 dias modelado na tabela de contas.
+- Cadastro e login com PBKDF2-HMAC-SHA-256, salt individual e sessões por cookie HttpOnly.
+- Token CSRF para rotas de escrita, logout e limite inicial de tentativas.
+- Migração `0003_authentication.sql` para credenciais e sessões.
+- Rotas operacionais protegidas por sessão; remoção da autenticação demonstrativa `x-demo-account`.
 - Estrutura de verificação do webhook da Meta.
 
-## Não está pronto para produção
-Esta entrega não contém autenticação real, cadastro de conta público, cobrança, OAuth Google, envio/recebimento real pelo WhatsApp, nem conexão real com modelo de IA. O identificador `x-demo-account` é exclusivamente para demonstração e deve ser removido antes de qualquer publicação pública.
+## Ainda não está pronto para produção
+A autenticação inicial existe, mas faltam confirmação de e-mail, recuperação/troca de senha, MFA, usuários adicionais e auditoria de segurança independente. Também não há cobrança, OAuth Google, envio/recebimento real pelo WhatsApp ou conexão real com modelo de IA. Não publicar com dados reais antes de concluir essas etapas e configurar D1 remoto, HTTPS, backups e observabilidade.
 
 ## Próximas tarefas obrigatórias
-1. Autenticação e isolamento robusto: sessão assinada, autorização por conta em todas as rotas, proteção contra CSRF quando aplicável, rate limiting e recuperação de conta.
-2. Onboarding: criação de conta, validação de e-mail/telefone, fuso horário, horário de funcionamento e política de privacidade.
+1. Completar autenticação: confirmação de e-mail, recuperação/troca de senha, MFA opcional, usuários e papéis, rate limiting de borda e testes de isolamento.
+2. Onboarding: validação de e-mail/telefone, fuso horário, horário de funcionamento e política de privacidade.
 3. Agenda: regras de expediente, pausas, bloqueios, buffers, duração, transações/controle de concorrência e idempotência.
 4. WhatsApp oficial: Meta Business, app, número, templates aprovados, assinatura HMAC do webhook, deduplicação de mensagens e gestão de janela de atendimento.
 5. IA: provedor configurado via secret, ferramentas estritas (consultar disponibilidade, criar reserva, cancelar), validação de dados e aprovação humana para exceções.
