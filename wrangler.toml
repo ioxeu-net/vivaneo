@@ -1,0 +1,24 @@
+name = "vivaneo-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vivaneo-db"
+database_id = "SUBSTITUA_PELO_ID_DO_D1"
+migrations_dir = "migrations"
+
+[vars]
+APP_ENV = "development"
+TRIAL_DAYS = "7"
+
+# Configure somente quando as integrações reais forem implementadas:
+# npx wrangler secret put META_ACCESS_TOKEN
+# npx wrangler secret put META_VERIFY_TOKEN
+# npx wrangler secret put META_PHONE_NUMBER_ID
+# npx wrangler secret put OPENAI_API_KEY

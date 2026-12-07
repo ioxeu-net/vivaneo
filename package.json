@@ -1,0 +1,15 @@
+{
+  "name": "vivaneo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply vivaneo-db --local",
+    "db:remote": "wrangler d1 migrations apply vivaneo-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
